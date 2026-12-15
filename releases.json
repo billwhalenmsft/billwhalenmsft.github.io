@@ -1088,7 +1088,7 @@
         "Information-only description; source and operational materials are not published.",
         "Pilot testing uses fictional data, not live customer records.",
         "No adoption, measured time saved, ROI or business outcome is claimed.",
-        "This is independent work, not a Microsoft product or officially supported offering."
+        "This is an independent proof-of-concept demo, not a Microsoft product or officially supported offering: no support, roadmap or maintenance commitment, provided as-is."
       ],
       "publicBoundary": "Information-only. Source and operational materials are not published.",
       "visual": {
