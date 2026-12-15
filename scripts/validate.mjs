@@ -174,7 +174,7 @@ const allowedEvidence = new Set(["measured", "observed", "designed"]);
 check(catalog.version === 6, "Catalog version must be 6.");
 check(dateIsValid(catalog.updated), "Catalog updated date must use YYYY-MM-DD.");
 check(catalog.expectedPublicReleaseCount === 10, "Catalog must expect exactly 10 public releases.");
-check(catalog.expectedInfoOnlyCount === 12, "Catalog must expect exactly 12 info-only showcases.");
+check(catalog.expectedInfoOnlyCount === 13, "Catalog must expect exactly 13 info-only showcases.");
 check(Array.isArray(catalog.releases), "Catalog records must be an array.");
 
 const releaseSlugs = new Set();
@@ -377,10 +377,10 @@ pass("Publication modes, approvals, evidence labels, and public-safe record sche
 const ordered = orderedReleases(catalog);
 const orderedInfo = orderedInfoOnly(catalog);
 check(ordered.length === catalog.expectedPublicReleaseCount, "Catalog must contain exactly 10 public releases.");
-check(orderedInfo.length === catalog.expectedInfoOnlyCount, "Catalog must contain exactly 12 info-only showcases.");
+check(orderedInfo.length === catalog.expectedInfoOnlyCount, "Catalog must contain exactly 13 info-only showcases.");
 check(
   catalog.releases.length === catalog.expectedPublicReleaseCount + catalog.expectedInfoOnlyCount,
-  "Catalog must contain exactly 22 total records."
+  "Catalog must contain exactly 23 total records."
 );
 check(
   allowlist.repositories.length === catalog.expectedPublicReleaseCount,
@@ -910,7 +910,7 @@ const publicManifest = JSON.parse(outputs.get("releases.json"));
 check(publicManifest.version === 6, "Public release manifest version must be 6.");
 check(publicManifest.recordCount === catalog.releases.length, "Manifest record count must be exactly 22.");
 check(publicManifest.releaseCount === catalog.expectedPublicReleaseCount, "Manifest public release count must be exactly 10.");
-check(publicManifest.infoOnlyCount === catalog.expectedInfoOnlyCount, "Manifest info-only count must be exactly 12.");
+check(publicManifest.infoOnlyCount === catalog.expectedInfoOnlyCount, "Manifest info-only count must be exactly 13.");
 check(
   JSON.stringify(publicManifest.releases.map((release) => release.slug))
     === JSON.stringify(ordered.map((release) => release.slug)),

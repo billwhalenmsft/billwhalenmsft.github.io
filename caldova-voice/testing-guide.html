@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="/assets/site-theme.js"></script>
+<title>Testing guide | Caldova Voice</title>
+<meta name="description" content="How pilot testers install, sign in to and test Caldova Voice, the hands-free sales assistant, on iPhone, Android, CarPlay and Android Auto.">
+<link rel="stylesheet" href="/caldova-voice/styles.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header data-site-header></header>
+<main id="main">
+<section class="hero" aria-labelledby="guide-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Caldova Voice · Pilot testing guide</p>
+    <h1 id="guide-title">Testing Caldova Voice, start to finish.</h1>
+    <p class="lede">What a pilot tester does: install from the App Store or Google Play test program, sign in, then try it at a desk, in a parking lot and on a real drive. About 20 minutes to set up.</p>
+    <div class="btns"><a class="btn" href="/caldova-voice/">Back to the overview</a></div>
+  </div>
+</section>
+
+<section aria-label="Guide">
+  <div class="wrap guide">
+    <aside class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#account">Set up your demo account</a></li>
+        <li><a href="#install">Install the app</a></li>
+        <li><a href="#signin">Sign in</a></li>
+        <li><a href="#try">Things to try</a></li>
+        <li><a href="#car">In the car</a></li>
+        <li><a href="#settings">Make it yours</a></li>
+        <li><a href="#feedback">Send feedback</a></li>
+        <li><a href="#help">If something goes wrong</a></li>
+      </ol>
+    </aside>
+    <div class="doc">
+      <h2 id="before">1. Before you start</h2>
+      <ul>
+        <li>An iPhone on iOS 17 or later, or a recent 64-bit Android phone.</li>
+        <li>A pilot invitation. Testers are invited by name; the app isn't in the public stores yet.</li>
+        <li>A demo account and a one-time temporary pass, sent to you privately by the pilot team. The pass works for 8 hours, so set up on the day you get it.</li>
+        <li>The <b>Microsoft Authenticator</b> app, from the App Store or Google Play.</li>
+        <li>iPhone only: the <b>TestFlight</b> app from the App Store.</li>
+      </ul>
+      <p class="notice">Everything in the app is fictional: the customers, contacts, quotes and orders belong to "Caldova Building Supply", a made-up distributor. Don't enter real customer information.</p>
+
+      <h2 id="account">2. Set up your demo account (5 minutes)</h2>
+      <ol>
+        <li>Open Microsoft Authenticator and tap <b>+</b>, then <b>Work or school account</b>, then <b>Sign in</b>.</li>
+        <li>Enter the demo account name, then the temporary pass.</li>
+        <li>Accept <b>Enable phone sign-in</b> or <b>Create a passkey</b> if offered.</li>
+        <li>You're done when Authenticator lists the demo account. After the pass expires, this is how you sign in.</li>
+      </ol>
+
+      <h2 id="install">3. Install the app</h2>
+      <h3>iPhone (TestFlight)</h3>
+      <ol>
+        <li>Apple emails you an invitation. Open it and accept it; check your junk or quarantine folder if it doesn't arrive.</li>
+        <li>Open the invitation on your iPhone and tap <b>View in TestFlight</b>, then <b>Install</b>.</li>
+        <li>New builds show up in TestFlight; tap <b>Update</b> when one arrives.</li>
+      </ol>
+      <h3>Android (Google Play testing)</h3>
+      <ol>
+        <li>Give the pilot team the Google account that's signed in on your phone.</li>
+        <li>Open the testing link they send you on your phone, tap <b>Accept invite</b>, then <b>Download it on Google Play</b>.</li>
+        <li>Updates arrive through Google Play like any other app.</li>
+      </ol>
+      <p>Company-managed phone? If your company blocks the install, tell the pilot team rather than working around the policy.</p>
+
+      <h2 id="signin">4. Sign in</h2>
+      <ol>
+        <li>Open Caldova Voice and tap <b>Sign in with Microsoft</b>.</li>
+        <li>Use the demo account and approve the sign-in in Microsoft Authenticator.</li>
+        <li>Allow the microphone. On Android, also allow notifications: "Caldova Voice is listening" keeps the conversation going with the screen off.</li>
+      </ol>
+
+      <h2 id="try">5. Things to try</h2>
+      <p>Tap the orb once, then put the phone down. A headset or the car's Bluetooth helps. Talk normally, and interrupt whenever you like.</p>
+      <ul class="say">
+        <li><q>What's going on with Smith Roofing before I walk in?</q><span>Then cut in: "wait, any open quotes?"</span></li>
+        <li><q>Read me my next three appointments.</q><span>Your day from the demo calendar.</span></li>
+        <li><q>What's my price on six inch gutter guard for Lakeside?</q><span>A lookup in the fictional order system.</span></li>
+        <li><q>Log a note that the buyer wants a quote on 40 squares of shingles, follow up Friday.</q><span>Listen for the read-back. It saves only after you say yes.</span></li>
+        <li><q>Draft an email to Smith Roofing confirming Thursday.</q><span>It saves a draft. It never sends.</span></li>
+        <li><q>Take me to Smith Roofing.</q> · <q>Call their buyer.</q> · <q>Text them I'm ten minutes late.</q><span>It opens Maps, Phone or Messages. You tap send.</span></li>
+      </ul>
+      <p>Lock the screen or switch apps and it keeps going. After a dead zone it reconnects and picks the conversation back up. When you're parked, glance at the screen for the card behind each answer.</p>
+
+      <h2 id="car">6. In the car</h2>
+      <h3>CarPlay (iPhone with iOS 26.4 or later)</h3>
+      <ol>
+        <li>Connect to CarPlay. Caldova Voice appears on the car screen.</li>
+        <li>Open it and it starts listening. The car screen shows Listening, Thinking or Speaking; answers play through the car speakers.</li>
+        <li>Directions, calls and texts open on the car screen, even with the iPhone locked.</li>
+      </ol>
+      <h3>Android Auto</h3>
+      <ol>
+        <li>Open Caldova Voice on the phone and sign in before you connect.</li>
+        <li>Connect to Android Auto. Caldova Voice is in the app launcher, listed as a calling app.</li>
+        <li>Tap <b>Talk</b>. The conversation shows as a call, so the car's microphone, speakers and steering-wheel hang-up work.</li>
+      </ol>
+      <p>Pull over or wait until you're parked before reading anything on the phone. The assistant is designed so you never need to.</p>
+
+      <h2 id="settings">7. Make it yours</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Choices</th></tr></thead>
+        <tbody>
+          <tr><td>Voice and speed</td><td>Four voices; relaxed, normal or brisk pace</td></tr>
+          <tr><td>Answer length</td><td>Short (default) or standard</td></tr>
+          <tr><td>Language</td><td>English, Spanish or French</td></tr>
+          <tr><td>Thinking sound</td><td>A soft tone while it looks things up</td></tr>
+          <tr><td>Maps app</td><td>Apple Maps, Google Maps or Waze</td></tr>
+          <tr><td>Frontier</td><td>Early preview features, when the company switches them on</td></tr>
+        </tbody>
+      </table></div>
+      <p>Items marked "Set by your organization" are locked. The "Always on" safety rules can't be turned off.</p>
+
+      <h2 id="feedback">8. Send feedback</h2>
+      <ul>
+        <li>Say <q>send feedback</q> during a conversation and describe what happened.</li>
+        <li>On iPhone, take a screenshot and share it from TestFlight.</li>
+        <li>Most useful: what you said, what it answered, and whether it was too slow, too long or wrong.</li>
+      </ul>
+      <p>Pilot conversations are logged with the demo account so the team can review them.</p>
+
+      <h2 id="help">9. If something goes wrong</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Problem</th><th scope="col">Try this</th></tr></thead>
+        <tbody>
+          <tr><td>No TestFlight invitation</td><td>Check junk and quarantine for mail from Apple, then ask the pilot team to resend.</td></tr>
+          <tr><td>"App not available" on Android</td><td>Your phone is signed in to a different Google account. Switch accounts in the Play Store and open the link again.</td></tr>
+          <tr><td>Temporary pass not accepted or expired</td><td>Retype it exactly, or ask the pilot team for a new one.</td></tr>
+          <tr><td>Sign-in keeps looping</td><td>Check that Authenticator lists the demo account, close the app completely and sign in again.</td></tr>
+          <tr><td>Microphone denied</td><td>Allow it in the phone's Settings for Caldova Voice, then reopen the app.</td></tr>
+          <tr><td>Not on the car screen</td><td>Open the app on the phone once and sign in, then reconnect. CarPlay needs iOS 26.4 or later.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="notice">Caldova Voice is an independent pilot prototype, not a Microsoft product or a supported offering.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-site-footer></footer>
+<script src="/assets/site-chrome.js"></script>
+</body>
+</html>
