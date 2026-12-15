@@ -154,3 +154,8 @@ th { background: var(--cv-bg-soft); }
   body { font-size: 16px; }
 }
 .bubble.push { margin-left: auto; }
+.notice p { margin: 0 0 10px; }
+.notice p:last-child { margin-bottom: 0; }
+.notice ul { margin: 0 0 12px; padding-left: 20px; }
+.notice li { margin: 4px 0; }
+.notice strong { color: var(--cv-text); }
