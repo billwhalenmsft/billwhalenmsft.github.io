@@ -1,8 +1,8 @@
 {
   "version": 6,
   "expectedPublicReleaseCount": 10,
-  "expectedInfoOnlyCount": 12,
-  "updated": "2026-11-05",
+  "expectedInfoOnlyCount": 13,
+  "updated": "2026-12-14",
   "releases": [
     {
       "slug": "d365-administrator-suite",
@@ -1802,6 +1802,77 @@
           "Memory and instructions",
           "Agents and flows",
           "Govern and pilot"
+        ]
+      }
+    },
+    {
+      "slug": "caldova-voice",
+      "publicationMode": "info-only",
+      "featuredOnHome": false,
+      "title": "Caldova Voice",
+      "summary": "A hands-free sales assistant for outside reps: talk naturally in the car to get customer briefs, hear your day and log follow-ups, with a spoken yes before anything is saved.",
+      "category": "Sales",
+      "tags": [
+        "Voice",
+        "Mobile",
+        "Dynamics 365",
+        "Human decisions"
+      ],
+      "status": "approved",
+      "maturity": "Information-only / Private active build",
+      "ownerReviewedAsOf": "2026-12-14",
+      "originalState": "Outside sales reps spend much of the day driving between customers. Account context, notes and follow-ups wait until they are parked, or are lost between stops.",
+      "delivered": "A native iPhone and Android app holds a real-time spoken conversation with an assistant that reads the rep's CRM, calendar, mail and order information with the rep's own sign-in. It works with the screen locked, on CarPlay and on Android Auto. Pilot testers use fictional distributor data.",
+      "outcome": "The aim is for a rep to arrive briefed and leave with the visit logged, without handling the phone while driving.",
+      "valueEvidence": {
+        "level": "designed",
+        "statement": "Designed value: briefings and record updates by voice during travel time, with every change read back and confirmed by the rep, not a measured productivity result."
+      },
+      "capabilities": [
+        "Spoken customer briefs from CRM, calendar, mail and order information.",
+        "Natural conversation the rep can interrupt at any point.",
+        "Notes, visits, tasks and email drafts saved only after a read-back and a spoken yes.",
+        "Directions, calls and texts handed to the phone or car screen."
+      ],
+      "architecture": [
+        {
+          "label": "Sign in",
+          "detail": "The rep signs in with a work account and the company's sign-in rules."
+        },
+        {
+          "label": "Talk",
+          "detail": "Speech flows both ways in real time, with handling for road noise."
+        },
+        {
+          "label": "Look up",
+          "detail": "The assistant uses the rep's own permissions to gather context."
+        },
+        {
+          "label": "Confirm",
+          "detail": "Any change is read back and waits for the rep's spoken yes."
+        }
+      ],
+      "guardrails": [
+        "Short spoken answers while driving; detail waits on the screen.",
+        "Nothing is sent or deleted by voice; emails are saved as drafts.",
+        "Each rep reaches only the records their own permissions allow.",
+        "A central company policy limits settings, tools and preview features."
+      ],
+      "limitations": [
+        "Information-only description; source and operational materials are not published.",
+        "Pilot testing uses fictional data, not live customer records.",
+        "No adoption, measured time saved, ROI or business outcome is claimed.",
+        "This is independent work, not a Microsoft product or officially supported offering."
+      ],
+      "publicBoundary": "Information-only. Source and operational materials are not published.",
+      "visual": {
+        "type": "inline-svg",
+        "alt": "A rep signs in, talks, the assistant looks up context, and the rep confirms any change.",
+        "nodes": [
+          "Sign in",
+          "Talk",
+          "Look up",
+          "Confirm"
         ]
       }
     }

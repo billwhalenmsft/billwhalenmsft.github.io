@@ -8,7 +8,7 @@ Static source for `https://billwhalenmsft.github.io/`.
 - A searchable and filterable launcher for verified public projects.
 - The approved White and Blue Atomic visual system, with a compatible dark preference.
 - A keyboard quick launcher with `Ctrl+K` or `Cmd+K`.
-- A public-safe solution journal with ten public releases and twelve clearly separated information-only showcases.
+- A public-safe solution journal with ten public releases and thirteen clearly separated information-only showcases.
 - A metadata-ranked homepage gallery with exactly eleven featured current-work entries.
 - A generated public release manifest, RSS 2.0 feed, Atom feed, sitemap, metadata, JSON-LD, and custom 404 page.
 - A dependency-free Node.js generator and validation suite for future manually reviewed releases.
@@ -67,6 +67,10 @@ shell, theme controls, cards and scrollable table styling. Builder's Log posts
 appear in the blog and sitemap, but not in RSS or Atom.
 
 GitHub Pages deploys the repository root from `main`. Merge the exact reviewed commit; no server-side build or framework is required.
+
+## Caldova Voice showcase
+
+The hand-written showcase for the Caldova Voice pilot is at `/caldova-voice/`, with a public testing guide at `/caldova-voice/testing-guide.html` and shared styles in `caldova-voice/styles.css`. Everything shown is fictional (Caldova Building Supply). To add a demo video, put the file in `caldova-voice/media/` and swap the matching poster for a `<video>` element (see the comment in the page). The journal carries a matching information-only record.
 
 ## D365 Administrator Suite preview
 
