@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta name="referrer" content="no-referrer">
+<script src="/assets/site-theme.js"></script>
+<title>Caldova Voice architecture explorer</title>
+<meta name="description" content="An interactive map of the Caldova Voice proof of concept: the app, the session service, the voice model and the systems it calls as the rep.">
+<meta property="og:title" content="Caldova Voice architecture explorer">
+<meta property="og:description" content="An interactive map of the Caldova Voice proof of concept: the app, the session service, the voice model and the systems it calls as the rep.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/caldova-voice/styles.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header data-site-header></header>
+<div class="chapters" role="navigation" aria-label="Caldova Voice chapters"><div class="wrap chapters-in"><span class="chapters-brand">Caldova Voice</span><a class="ch" href="/caldova-voice/index.html"><span class="chn">1</span>What it is</a><a class="ch" href="/caldova-voice/how-it-works.html"><span class="chn">2</span>How it works and deploys</a><a class="ch on" href="/caldova-voice/architecture.html" aria-current="page"><span class="chn">◇</span>Architecture explorer</a><a class="ch" href="/caldova-voice/demos.html"><span class="chn">▶</span>Demos</a><a class="ch" href="/caldova-voice/build-journal.html"><span class="chn">3</span>Build journal</a></div></div>
+<main id="main">
+<section class="hero" aria-labelledby="ax-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Architecture explorer</p>
+    <h1 id="ax-title">Every piece of Caldova Voice, and how a spoken turn moves through it.</h1>
+    <p class="lede">A thin native app for the ears and voice, a session service that holds the safety rules, a speech-to-speech model, and the rep's own systems, always called as the rep. Click any box to drill in, trace one spoken turn end to end, or zoom into the session service.</p>
+  </div>
+</section>
+<section aria-labelledby="ax-map-title">
+  <div class="wrap">
+    <h2 id="ax-map-title" class="visually-hidden">Architecture map</h2>
+    <div class="ax-toolbar">
+      <button type="button" class="btn primary" id="ax-traceBtn">Trace one spoken turn</button>
+      <button type="button" class="btn" id="ax-zoomBtn">Zoom into the broker</button>
+      <button type="button" class="btn" id="ax-resetBtn">Reset</button>
+      <div class="ax-legend" aria-label="Status legend"><span class="s-live">Live in 0.1</span><span class="s-test">New in 0.2 / in test</span><span class="s-stub">Stub or mock</span><span class="s-planned">Planned</span></div>
+    </div>
+    <div class="ax-trace" id="ax-trace" hidden aria-live="polite"><h3 id="ax-trH"></h3><p id="ax-trD"></p><div class="ax-ctl"><button type="button" id="ax-trPrev">Back</button><button type="button" id="ax-trNext">Next</button><button type="button" id="ax-trStop">Close</button><span id="ax-trN"></span></div></div>
+    <div class="ax-wrap">
+      <div>
+        <div class="ax-stage" id="ax-stage">
+          <svg class="ax-wires" id="ax-wires" aria-hidden="true" focusable="false"></svg>
+          <div class="ax-cols">
+            <div class="ax-col"><h3>Front ends</h3><div id="ax-c-fe"></div></div>
+            <div class="ax-col"><h3>The organization's Azure</h3><div class="ax-azure"><div id="ax-c-id"></div><div id="ax-c-core"></div><div id="ax-c-ai"></div></div></div>
+            <div class="ax-col"><h3>Platform services</h3><div id="ax-c-plat"></div></div>
+            <div class="ax-col"><h3>Called as the rep</h3><div id="ax-c-sor"></div></div>
+          </div>
+          <div class="ax-band"><h3>Build, ship and learn</h3><div class="ax-row" id="ax-c-ops"></div></div>
+        </div>
+        <div class="ax-zoom" id="ax-zoom" hidden>
+          <div class="section-head"><p class="eyebrow">Inside the session service</p><h2>Twelve parts, one job: keep every turn safe and fast.</h2></div>
+          <div class="grid-3" id="ax-parts"></div>
+        </div>
+      </div>
+      <aside class="ax-panel" id="ax-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="ax-stack-title">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Tech stack</p><h2 id="ax-stack-title">Every component, its technology and its status.</h2></div>
+    <table class="ax-table" id="ax-stack"><thead><tr><th scope="col">Component</th><th scope="col">Technology</th><th scope="col">Status</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+<script src="/caldova-voice/architecture.js"></script>
+<section class="next-ch"><div class="wrap"><a class="next-card" href="/caldova-voice/demos.html"><span class="eyebrow">Next chapter</span><b>Demos</b><span>Short videos of each task on a pilot iPhone, with fictional data.</span></a></div></section><section aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where it stands</p>
+      <h2 id="status-title">A proof-of-concept demo, tested in real cars. Not a supported product.</h2>
+      <p>Pilot testers use it on their own iPhones and Android phones, with fictional data from "Caldova Building Supply", a made-up building-products distributor.</p>
+    </div>
+    <div class="notice" role="note">
+      <p><strong>Proof of concept, provided as-is and unsupported.</strong> Caldova Voice is an independent proof-of-concept demo by Bill Whalen. It is not a Microsoft product, and it is not a substitute for one.</p>
+      <ul>
+        <li><strong>No support.</strong> There is no support, service level or help desk, and no commitment to fix issues.</li>
+        <li><strong>No roadmap.</strong> The build journal records what has been built and what I'm experimenting with. It is not a roadmap or a commitment to add features or keep the demo working.</li>
+        <li><strong>Your responsibility.</strong> An organization that chooses to deploy it does so in its own environment, at its own risk, and owns its security, compliance and operation.</li>
+        <li><strong>Plan to move.</strong> Supported, integrated capabilities come from Microsoft's product teams. Anyone using this demo should plan to move to those as they become available, and confirm availability and licensing with their Microsoft account team.</li>
+      </ul>
+      <p>All customers, people, products and figures shown are fictional, and no adoption, savings or business results are claimed. Views are my own.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-site-footer></footer>
+<script src="/assets/site-chrome.js"></script>
+</body>
+</html>
