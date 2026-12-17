@@ -350,3 +350,12 @@ h1 { background: linear-gradient(100deg, var(--cv-text) 0%, var(--cv-text) 55%, 
 .ax-trace { background: var(--cv-grad); }
 .ax-table thead th { background: var(--cv-text); font-family: var(--cv-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
 .ax-col h3, .ax-band h3, .ax-panel h4 { font-family: var(--cv-mono); }
+/* hero text clears the orb */
+@media (min-width: 901px) { .hero h1, .hero .lede { max-width: min(100%, calc(100% - 220px)); } }
+/* demos: sub-heads, self-hosted clips */
+.sub-head h3 { font-family: var(--cv-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cv-muted); margin: 26px 0 12px; }
+.videos.two-up { grid-template-columns: repeat(2, 1fr); }
+.clip { aspect-ratio: 9 / 16; max-height: 560px; background: #050a1a; display: grid; place-items: center; border-radius: 16px 16px 0 0; overflow: hidden; }
+.clip video { width: 100%; height: 100%; object-fit: contain; background: #050a1a; }
+.video figcaption .dur { display: block; font-family: var(--cv-mono); font-size: 12px; color: var(--cv-muted); margin-top: 4px; }
+@media (max-width: 700px) { .videos.two-up { grid-template-columns: 1fr; } }
