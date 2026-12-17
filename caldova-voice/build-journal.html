@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta name="referrer" content="no-referrer">
+<script src="/assets/site-theme.js"></script>
+<title>Caldova Voice build journal</title>
+<meta name="description" content="Build-by-build notes on the Caldova Voice proof of concept, and how voice-first CRM evolved from Power Apps controls to real-time speech-to-speech.">
+<meta property="og:title" content="Caldova Voice build journal">
+<meta property="og:description" content="Build-by-build notes on the Caldova Voice proof of concept, and how voice-first CRM evolved from Power Apps controls to real-time speech-to-speech.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/caldova-voice/styles.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header data-site-header></header>
+<div class="chapters" role="navigation" aria-label="Caldova Voice chapters"><div class="wrap chapters-in"><span class="chapters-brand">Caldova Voice</span><a class="ch" href="/caldova-voice/index.html"><span class="chn">1</span>What it is</a><a class="ch" href="/caldova-voice/how-it-works.html"><span class="chn">2</span>How it works and deploys</a><a class="ch" href="/caldova-voice/demos.html"><span class="chn">▶</span>Demos</a><a class="ch on" href="/caldova-voice/build-journal.html" aria-current="page"><span class="chn">3</span>Build journal</a></div></div>
+<main id="main">
+<section class="hero hero-sm" aria-labelledby="j-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Chapter 3 · Build journal</p>
+    <h1 id="j-title">From a Power Apps control to a voice you can interrupt.</h1>
+    <p class="lede">What changed in each build, what broke on the road, and how the AI underneath grew from a chat box to a real-time conversation.</p>
+    <ul class="kpis">
+      <li><b>~4 days</b><span>first commit to the first test release</span></li>
+      <li><b>2</b><span>platforms, plus CarPlay and Android Auto</span></li>
+      <li><b>125</b><span>changes on the stable line in nine days</span></li>
+      <li><b>140+</b><span>automated tests on the session service</span></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="eras-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How voice got here</p>
+      <h2 id="eras-title">Five tries at the same problem, as the AI got better.</h2>
+      <p>The goal never changed: let a rep in a truck work with the CRM without stopping to type. What changed was what the AI could do.</p>
+    </div>
+    <ol class="eras"><li class="era"><span class="era-when">2025</span><div class="era-body"><h3>Typed AI inside the CRM</h3><p class="era-sub">Power Apps controls and a mobile sales app</p><ul><li>PCF controls that bring modern KPI visuals straight into Dynamics 365 Sales forms, without a slower canvas app.</li><li>An outside-sales mobile app in Power Apps, with a custom connector to a backend agent.</li><li>AI's role: an assistant I typed to, and a coding helper in VS Code that wrote code a few lines at a time.</li></ul><p class="era-limit"><b>What held it back:</b> Reps still had to stop, look and type.</p></div></li><li class="era"><span class="era-when">Early 2026</span><div class="era-body"><h3>Voice, bolted on</h3><p class="era-sub">A Copilot Studio chat control that could listen and talk</p><ul><li>A PCF control that puts a Copilot Studio agent in any Power App, with voice in (browser or Azure Speech) and voice out (Azure neural or OpenAI voices).</li><li>34 languages, adaptive cards and a first "driving mode", shown to fellow solution engineers at an internal demo day.</li><li>Each turn was a relay: speech to text, text to the agent, the reply back to speech.</li></ul><p class="era-limit"><b>What held it back:</b> It felt like a walkie-talkie: wait your turn, no interrupting. Signing in from inside a control on a phone fought the browser's privacy rules and took about 900 lines of custom code.</p></div></li><li class="era"><span class="era-when">Mid 2026</span><div class="era-body"><h3>A reference others can build on</h3><p class="era-sub">SellerSphere partner accelerator</p><ul><li>An open-source (MIT) reference for a voice-first Dynamics 365 seller experience: Copilot Studio, Microsoft 365 context and Azure AI Speech.</li><li>Architecture, agent instructions, a prompt library and security guardrails, so partners can build their own governed version.</li></ul><p class="era-limit"><b>What held it back:</b> Still a turn-by-turn conversation behind a web page, not something that lives in the car.</p></div></li><li class="era"><span class="era-when">Fall 2026</span><div class="era-body"><h3>Running my own day by voice</h3><p class="era-sub">A personal voice command center</p><ul><li>A private Windows tool to steer my own AI work sessions by voice: focus, approvals and status.</li><li>The lesson: voice works when it is short, interruptible and asks before it acts.</li></ul><p class="era-limit"><b>What held it back:</b> Built for one person at a desk, not a rep on the road.</p></div></li><li class="era now"><span class="era-when">Dec 2026</span><div class="era-body"><h3>Real-time, speech to speech</h3><p class="era-sub">Caldova Voice</p><ul><li>Native iPhone and Android apps with CarPlay and Android Auto, talking to a speech-to-speech model that hears you directly and can be interrupted mid-sentence.</li><li>The model calls CRM, calendar, mail and order tools as the signed-in rep, and every change waits for a spoken yes.</li><li>Built with an AI coding agent working from a written plan: about four days from first commit to the first test release, under a week to pilot testers on both platforms.</li></ul><p class="era-limit"><b>What held it back:</b> Now the hard part is people, not technology: testing, governance and who runs it.</p></div></li></ol>
+    <h3 class="cmp-h">What changed, side by side</h3>
+    <div class="tablewrap"><table><thead><tr><th></th><th>2025</th><th>Early 2026</th><th>Dec 2026</th></tr></thead><tbody><tr><th scope="row">How it hears you</th><td>Typing</td><td>Speech turned into text, one turn at a time</td><td>Speech in and out in real time; talk over it any time</td></tr><tr><th scope="row">How it acts</th><td>You click through forms</td><td>An agent answers; actions mostly by hand</td><td>Calls CRM, calendar and order tools as you, then asks for a yes</td></tr><tr><th scope="row">Where it lives</th><td>A screen</td><td>A screen, with a microphone button</td><td>Locked phone, car screen, Bluetooth</td></tr><tr><th scope="row">How it was built</th><td>Low-code plus hand-written code</td><td>Hand-written TypeScript with AI help</td><td>An AI coding agent building native apps, cloud service and pipeline from a plan</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="log-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Build log</p>
+      <h2 id="log-title">Caldova Voice, build by build.</h2>
+      <p>Newest first. Each entry is what shipped to my own phone or to pilot testers that day, with what the road taught me.</p>
+    </div>
+    <ol class="log"><li class="entry"><span class="entry-date">Dec 17</span><div class="entry-body"><h3>Two tracks, one core <span class="tag">Platform</span></h3><ul><li>The project now runs as one voice program with two tracks: the sales assistant and a field technician variant, sharing the voice channel, safety rules and voice approvals.</li><li>A status page the project writes about itself each run, so build health, open work and pilot signals are visible at a glance.</li></ul></div></li><li class="entry"><span class="entry-date">Dec 16</span><div class="entry-body"><h3>Release 0.2 on my phone <span class="tag">Voice</span><span class="tag">App</span><span class="tag">Pilot</span></h3><ul><li>Name your assistant and start it from Siri.</li><li>A debrief after every call, including unknown numbers, with a check on whether the company already exists and who owns it.</li><li>Record an in-person meeting with consent rules by state, then turn it into notes, tasks and quote updates for a yes.</li><li>Share a text message to the assistant; capture in dead zones and sync later; an optional arrival brief; morning and end-of-day alerts; job-site weather for roofing deliveries.</li><li>Separate build lanes so a development build can never reach pilot testers.</li></ul></div></li><li class="entry"><span class="entry-date">Dec 15</span><div class="entry-body"><h3>Keeping the customer in focus <span class="tag">Voice</span><span class="tag">Android</span></h3><ul><li>A note or task said right after discussing a customer stays on that customer ("Did you mean Smith Roofing?").</li><li>Appointments with no address use the customer's address for directions.</li><li>Android sign-in fixed after the app store rotated its signing key.</li></ul><p class="lesson"><b>Drive-test lesson:</b> Testers asked to add someone they met at an airport, and for directions to a restaurant. Both became backlog items.</p></div></li><li class="entry"><span class="entry-date">Dec 14</span><div class="entry-body"><h3>Pilots on both stores <span class="tag">Pilot</span><span class="tag">Android</span></h3><ul><li>Android builds accepted for Google Play internal testing after fixing a double-signature rejection.</li><li>First pilot testers onboarded on iPhone and Android.</li><li>"Your day" home screen added as an opt-in preview, off by default.</li></ul></div></li><li class="entry"><span class="entry-date">Dec 13</span><div class="entry-body"><h3>First test release <span class="tag">Car</span><span class="tag">Voice</span><span class="tag">Pilot</span></h3><ul><li>Release 0.1 declared the test release candidate: bug fixes only from here.</li><li>"Work my list": one due task at a time, with an after-call debrief logged for a yes.</li><li>Android Auto list and detail screens, a home-screen widget and a next-stop notification, with automated tests for every car-screen state.</li></ul><p class="lesson"><b>Drive-test lesson:</b> Android Auto allows only one text button on a list screen. Two crashed the car screen, and the new tests caught it.</p></div></li><li class="entry"><span class="entry-date">Dec 12</span><div class="entry-body"><h3>iPhone, Android and the car <span class="tag">App</span><span class="tag">Car</span><span class="tag">Android</span></h3><ul><li>Second version of the iPhone app: a live voice orb, captions, settings with company locks.</li><li>First Android app, with its own native audio module and the car kit first.</li><li>CarPlay voice conversation, plus directions, routes, calls and texts that open on the car screen.</li><li>Pilot automation: tester accounts, demo data and invitations created by the pipeline.</li><li>A first-use spoken tour; saying "send feedback" files an issue.</li></ul><p class="lesson"><b>Drive-test lesson:</b> On the first drive the connection dropped six times in eight minutes, and CRM searches took 6 to 10 seconds. Fixes: heartbeat and resume, and a fast brief first, with deeper lookups after "give me a moment."</p></div></li><li class="entry"><span class="entry-date">Dec 11</span><div class="entry-body"><h3>A phone in my hand <span class="tag">App</span><span class="tag">Platform</span></h3><ul><li>First iPhone app: native Swift audio with echo handling, work sign-in through Microsoft Authenticator, TestFlight builds from the pipeline.</li><li>The same skills served to Copilot Studio and agents over MCP, so voice and chat share one set of tools.</li><li>A swappable CRM slot: Dynamics 365 live, Salesforce added as a second CRM.</li><li>The assistant discovers the rep's own CRM and Microsoft 365 tools at sign-in.</li></ul></div></li><li class="entry"><span class="entry-date">Dec 10</span><div class="entry-body"><h3>Surviving dead zones <span class="tag">Voice</span></h3><ul><li>Lighter audio, a heartbeat, and automatic reconnect that resumes the same conversation and re-asks an unanswered question.</li></ul></div></li><li class="entry"><span class="entry-date">Dec 9</span><div class="entry-body"><h3>First words <span class="tag">Platform</span><span class="tag">Voice</span></h3><ul><li>A web test page, a session service in Azure and a deployment pipeline with no stored passwords.</li><li>Same day: live Dynamics 365 and Outlook as the signed-in user, writes confirmed by voice, interrupting mid-answer, and a mock order system.</li></ul></div></li></ol>
+  </div>
+</section>
+
+<section aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">On the workbench</p>
+      <h2 id="exp-title">What I'm experimenting with now.</h2>
+      <p>Experiments, not promises. Some will make it into a build and some won't.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card"><h3>Handing work to the office</h3><p>Ask by voice for a quote or a color confirmation and have it land with the inside team as a request, with an update when it's ready.</p></article>
+      <article class="card"><h3>Quotes, stock and deliveries</h3><p>"Do we have 40 squares in Dallas?", a draft quote read back before it's saved, and delivery or pickup status without calling the branch.</p></article>
+      <article class="card"><h3>Working without a signal</h3><p>Basements, back roads, farm fields and remote country: speech on the phone itself, answers from what was cached that morning, and actions held until a signal comes back.</p></article>
+      <article class="card"><h3>A technician variant</h3><p>Today's jobs, the next job, a job brief, asset history and safety checklists by voice, for field service work.</p></article>
+      <article class="card"><h3>Speed vs. cost, honestly</h3><p>Measuring each turn and each tool so quick questions stay quick and deeper ones say "give me a moment."</p></article>
+      <article class="card"><h3>A voice for any agent</h3><p>Putting a Copilot Studio agent behind the same app, so an organization can extend what the voice can do without an app update.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="vid-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Build diaries</p>
+      <h2 id="vid-title">Short videos, one per build.</h2>
+      <p>A minute or two on what changed and how it sounds in the car. Coming soon. For task-by-task videos, see <a href="/caldova-voice/demos.html">Demos</a>.</p>
+    </div>
+    <div class="videos">
+      <!-- To add a video: upload it to YouTube as Unlisted and replace a .poster div with an .embed div (see index.html). -->
+      <figure class="video"><div class="poster"><div><div class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><b>Release 0.2 walkthrough</b><small>Video coming soon</small></div></div><figcaption><b>Release 0.2</b><span>Call debriefs, meeting capture and alerts.</span></figcaption></figure>
+      <figure class="video"><div class="poster"><div><div class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><b>Architecture in five minutes</b><small>Video coming soon</small></div></div><figcaption><b>How it's built</b><span>The app, the session service and the voice model.</span></figcaption></figure>
+      <figure class="video"><div class="poster"><div><div class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><b>Then and now</b><small>Video coming soon</small></div></div><figcaption><b>From the control to the car</b><span>The early-2026 voice control next to today's app.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where it stands</p>
+      <h2 id="status-title">A proof-of-concept demo, tested in real cars. Not a supported product.</h2>
+      <p>Pilot testers use it on their own iPhones and Android phones, with fictional data from "Caldova Building Supply", a made-up building-products distributor.</p>
+    </div>
+    <div class="notice" role="note">
+      <p><strong>Proof of concept, provided as-is and unsupported.</strong> Caldova Voice is an independent proof-of-concept demo by Bill Whalen. It is not a Microsoft product, and it is not a substitute for one.</p>
+      <ul>
+        <li><strong>No support.</strong> There is no support, service level or help desk, and no commitment to fix issues.</li>
+        <li><strong>No roadmap.</strong> The build journal records what has been built and what I'm experimenting with. It is not a roadmap or a commitment to add features or keep the demo working.</li>
+        <li><strong>Your responsibility.</strong> An organization that chooses to deploy it does so in its own environment, at its own risk, and owns its security, compliance and operation.</li>
+        <li><strong>Plan to move.</strong> Supported, integrated capabilities come from Microsoft's product teams. Anyone using this demo should plan to move to those as they become available, and confirm availability and licensing with their Microsoft account team.</li>
+      </ul>
+      <p>All customers, people, products and figures shown are fictional, and no adoption, savings or business results are claimed. Views are my own.</p>
+    </div>
+  </div>
+</section><section id="talk"><div class="wrap"><div class="cta"><h2>Following along?</h2><p>Get in touch for a live demo or a spot in the pilot.</p><div class="btns"><a class="btn primary" href="https://www.linkedin.com/in/williamjaywhalen/" rel="noreferrer">Contact Bill on LinkedIn</a><a class="btn" href="/caldova-voice/testing-guide.html">Read the testing guide</a></div></div></div></section>
+</main>
+<footer data-site-footer></footer>
+<script src="/assets/site-chrome.js"></script>
+</body>
+</html>

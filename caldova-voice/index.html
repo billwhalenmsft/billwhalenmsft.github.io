@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <script src="/assets/site-theme.js"></script>
 <title>Caldova Voice | A sales assistant you talk to while you drive</title>
-<meta name="description" content="A hands-free, voice-first sales assistant for outside sales reps. Talk naturally in the car to get customer briefs, check your day and log follow-ups, with a spoken yes before anything is saved.">
-<meta property="og:title" content="Caldova Voice: a sales assistant you talk to while you drive">
-<meta property="og:description" content="Customer briefs, appointments and follow-ups by voice, hands-free in the car. A working pilot on fictional data.">
+<meta name="description" content="A hands-free, voice-first sales assistant for outside sales reps. What it is, how it works and deploys, and a build journal of every iteration.">
+<meta property="og:title" content="Caldova Voice | A sales assistant you talk to while you drive">
+<meta property="og:description" content="A hands-free, voice-first sales assistant for outside sales reps. What it is, how it works and deploys, and a build journal of every iteration.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/caldova-voice/styles.css">
 <link rel="stylesheet" href="/assets/site-chrome.css">
@@ -17,8 +17,8 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header data-site-header></header>
+<div class="chapters" role="navigation" aria-label="Caldova Voice chapters"><div class="wrap chapters-in"><span class="chapters-brand">Caldova Voice</span><a class="ch on" href="/caldova-voice/index.html" aria-current="page"><span class="chn">1</span>What it is</a><a class="ch" href="/caldova-voice/how-it-works.html"><span class="chn">2</span>How it works and deploys</a><a class="ch" href="/caldova-voice/demos.html"><span class="chn">▶</span>Demos</a><a class="ch" href="/caldova-voice/build-journal.html"><span class="chn">3</span>Build journal</a></div></div>
 <main id="main">
-
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
@@ -27,7 +27,8 @@
       <p class="lede">Caldova Voice is a voice-first sales assistant for outside reps who live in their trucks. Ask about a customer, hear your next stops, log what just happened and line up the follow-up, all in a natural back-and-forth conversation, without touching the phone.</p>
       <div class="btns">
         <a class="btn primary" href="#see-it">See it in action</a>
-        <a class="btn" href="/caldova-voice/testing-guide.html">Testing guide</a>
+        <a class="btn" href="/caldova-voice/how-it-works.html">How it works</a>
+        <a class="btn" href="/caldova-voice/build-journal.html">Build journal</a>
         <a class="btn" href="#talk">Talk to us</a>
       </div>
       <ul class="hero-facts">
@@ -53,6 +54,22 @@
     </figure>
   </div>
 </section>
+
+<section class="band" aria-labelledby="three-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Three ways in</p>
+      <h2 id="three-title">What it is, how it's built, and how it got here.</h2>
+      <p>This site follows the project as it's built. Start wherever you like.</p>
+    </div>
+    <div class="grid-3">
+      <a class="card linkcard" href="#see-it"><span class="chip-n">1</span><h3>What it is</h3><p>A sales assistant you talk to while you drive: what it does, the safety rules, and real recordings.</p></a>
+      <a class="card linkcard" href="/caldova-voice/how-it-works.html"><span class="chip-n">2</span><h3>How it works and deploys</h3><p>The architecture, sign-in and data flow, the release pipeline, and how an organization could run its own copy.</p></a>
+      <a class="card linkcard" href="/caldova-voice/build-journal.html"><span class="chip-n">3</span><h3>Build journal</h3><p>Every build, what changed and what a drive test taught me, plus the road from Power Apps controls to real-time voice.</p></a>
+    </div>
+  </div>
+</section>
+
 
 <section aria-labelledby="day-title">
   <div class="wrap">
@@ -114,7 +131,7 @@
     <div class="section-head">
       <p class="eyebrow">See it in action</p>
       <h2 id="see-title">Watch a real conversation.</h2>
-      <p>Recorded on a pilot phone with the fictional Caldova Building Supply data. More drive-along videos are on the way.</p>
+      <p>Recorded on a pilot phone with the fictional Caldova Building Supply data. <a href="/caldova-voice/demos.html">See every demo</a>. More drive-along videos, and a short video for each build, are on the way.</p>
     </div>
     <div class="videos">
       <!-- To add a video: upload it to YouTube as Unlisted and replace a .poster div with a .embed div like the ones below. -->
@@ -125,61 +142,7 @@
   </div>
 </section>
 
-<section id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-title">A native app, a real-time voice model and the systems reps already use.</h2>
-    </div>
-    <div class="flow">
-      <div class="step"><h3>Sign in once</h3><p>Reps sign in with their Microsoft work account, with company sign-in rules applied.</p></div>
-      <div class="step"><h3>Just talk</h3><p>Speech goes both ways in real time, with noise and echo handling for road and car-speaker sound.</p></div>
-      <div class="step"><h3>It looks things up</h3><p>The assistant calls CRM, calendar, mail and order tools as the rep, with the rep's own access.</p></div>
-      <div class="step"><h3>You confirm</h3><p>Anything that changes a record is read back and waits for a spoken yes.</p></div>
-    </div>
-    <div class="diagram">
-      <svg viewBox="0 0 980 260" role="img" aria-labelledby="dia-title">
-        <title id="dia-title">The phone app talks to a secure session service, which connects the real-time voice model to CRM, calendar and mail, and order systems using the rep's own sign-in.</title>
-        <rect class="box" x="10" y="80" width="190" height="100" rx="14"/><text x="105" y="122" text-anchor="middle">Phone app</text><text class="sub" x="105" y="144" text-anchor="middle">iPhone · Android</text><text class="sub" x="105" y="162" text-anchor="middle">CarPlay · Android Auto</text>
-        <path class="line" d="M200 130h70"/>
-        <rect class="hub" x="270" y="70" width="210" height="120" rx="14"/><text x="375" y="112" text-anchor="middle">Session service</text><text class="sub" x="375" y="134" text-anchor="middle">Work sign-in, short-lived</text><text class="sub" x="375" y="152" text-anchor="middle">sessions, company policy</text><text class="sub" x="375" y="170" text-anchor="middle">and usage logging</text>
-        <path class="line" d="M480 130h70"/>
-        <rect class="hub" x="550" y="80" width="170" height="100" rx="14"/><text x="635" y="122" text-anchor="middle">Voice assistant</text><text class="sub" x="635" y="144" text-anchor="middle">Speech in, speech out,</text><text class="sub" x="635" y="162" text-anchor="middle">tool calls in between</text>
-        <path class="line" d="M720 130 C760 130 760 45 800 45M720 130h80M720 130 C760 130 760 215 800 215"/>
-        <rect class="box" x="800" y="15" width="170" height="60" rx="12"/><text x="885" y="40" text-anchor="middle">CRM</text><text class="sub" x="885" y="60" text-anchor="middle">Accounts, quotes, notes</text>
-        <rect class="box" x="800" y="100" width="170" height="60" rx="12"/><text x="885" y="125" text-anchor="middle">Calendar and mail</text><text class="sub" x="885" y="145" text-anchor="middle">The rep's own account</text>
-        <rect class="box" x="800" y="185" width="170" height="60" rx="12"/><text x="885" y="210" text-anchor="middle">Order system</text><text class="sub" x="885" y="230" text-anchor="middle">Order status, backorders</text>
-      </svg>
-    </div>
-    <p class="techline">Built with React Native and native Swift and Kotlin audio, Microsoft Entra ID sign-in, the Microsoft Foundry Voice Live speech-to-speech API, Dynamics 365 Sales and Microsoft Graph. A Salesforce connection is in testing.</p>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="it-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">For IT and sales leadership</p>
-      <h2 id="it-title">Designed to fit how a company already runs.</h2>
-    </div>
-    <div class="two">
-      <article class="card"><h3>Security and control</h3><ul class="checks">
-        <li>Microsoft work sign-in with the company's own sign-in rules; no shared accounts.</li>
-        <li>Each rep's own CRM and Microsoft 365 permissions; nothing broader.</li>
-        <li>No keys or secrets stored on the phone.</li>
-        <li>One central policy sets what reps may change, which tools voice may use, and which preview features are on.</li>
-        <li>Installed from the App Store and Google Play test programs.</li>
-      </ul></article>
-      <article class="card"><h3>Running it</h3><ul class="checks">
-        <li>Swappable CRM: Dynamics 365 Sales today, with a Salesforce connection in testing.</li>
-        <li>Talk time and model usage logged per session, so cost per rep can be estimated before scaling.</li>
-        <li>Spoken feedback ("send feedback") goes straight to the team building it.</li>
-        <li>New capabilities arrive as opt-in previews the company can keep switched off.</li>
-      </ul></article>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="status-title">
+<section class="next-ch"><div class="wrap"><a class="next-card" href="/caldova-voice/how-it-works.html"><span class="eyebrow">Next chapter</span><b>How it works and deploys</b><span>A native app, a real-time voice model and the systems reps already use.</span></a></div></section><section aria-labelledby="status-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Where it stands</p>
@@ -190,16 +153,14 @@
       <p><strong>Proof of concept, provided as-is and unsupported.</strong> Caldova Voice is an independent proof-of-concept demo by Bill Whalen. It is not a Microsoft product, and it is not a substitute for one.</p>
       <ul>
         <li><strong>No support.</strong> There is no support, service level or help desk, and no commitment to fix issues.</li>
-        <li><strong>No roadmap.</strong> There is no roadmap, no commitment to add features, and no commitment on how long it will be maintained or kept working.</li>
+        <li><strong>No roadmap.</strong> The build journal records what has been built and what I'm experimenting with. It is not a roadmap or a commitment to add features or keep the demo working.</li>
         <li><strong>Your responsibility.</strong> An organization that chooses to deploy it does so in its own environment, at its own risk, and owns its security, compliance and operation.</li>
         <li><strong>Plan to move.</strong> Supported, integrated capabilities come from Microsoft's product teams. Anyone using this demo should plan to move to those as they become available, and confirm availability and licensing with their Microsoft account team.</li>
       </ul>
       <p>All customers, people, products and figures shown are fictional, and no adoption, savings or business results are claimed. Views are my own.</p>
     </div>
   </div>
-</section>
-
-<section id="talk" aria-labelledby="talk-title">
+</section><section id="talk" aria-labelledby="talk-title">
   <div class="wrap">
     <div class="cta">
       <h2 id="talk-title">Want to see it, or try it in your own truck?</h2>
@@ -211,6 +172,7 @@
     </div>
   </div>
 </section>
+
 
 </main>
 <footer data-site-footer></footer>

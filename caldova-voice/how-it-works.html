@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta name="referrer" content="no-referrer">
+<script src="/assets/site-theme.js"></script>
+<title>How Caldova Voice works and deploys</title>
+<meta name="description" content="The architecture, sign-in and data flow, release pipeline and deployment model behind the Caldova Voice proof of concept.">
+<meta property="og:title" content="How Caldova Voice works and deploys">
+<meta property="og:description" content="The architecture, sign-in and data flow, release pipeline and deployment model behind the Caldova Voice proof of concept.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/caldova-voice/styles.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header data-site-header></header>
+<div class="chapters" role="navigation" aria-label="Caldova Voice chapters"><div class="wrap chapters-in"><span class="chapters-brand">Caldova Voice</span><a class="ch" href="/caldova-voice/index.html"><span class="chn">1</span>What it is</a><a class="ch on" href="/caldova-voice/how-it-works.html" aria-current="page"><span class="chn">2</span>How it works and deploys</a><a class="ch" href="/caldova-voice/demos.html"><span class="chn">▶</span>Demos</a><a class="ch" href="/caldova-voice/build-journal.html"><span class="chn">3</span>Build journal</a></div></div>
+<main id="main">
+<section class="hero hero-sm" aria-labelledby="h2-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Chapter 2 · How it works and deploys</p>
+    <h1 id="h2-title">A phone, a session service and a voice model that can use tools.</h1>
+    <p class="lede">The app is the ears and the voice. A small service in Azure holds the conversation, checks who you are and what you're allowed to do, and lets a real-time speech model call CRM, calendar, mail and order tools on your behalf.</p>
+  </div>
+</section>
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">A native app, a real-time voice model and the systems reps already use.</h2>
+    </div>
+    <div class="flow">
+      <div class="step"><h3>Sign in once</h3><p>Reps sign in with their Microsoft work account, with company sign-in rules applied.</p></div>
+      <div class="step"><h3>Just talk</h3><p>Speech goes both ways in real time, with noise and echo handling for road and car-speaker sound.</p></div>
+      <div class="step"><h3>It looks things up</h3><p>The assistant calls CRM, calendar, mail and order tools as the rep, with the rep's own access.</p></div>
+      <div class="step"><h3>You confirm</h3><p>Anything that changes a record is read back and waits for a spoken yes.</p></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 980 260" role="img" aria-labelledby="dia-title">
+        <title id="dia-title">The phone app talks to a secure session service, which connects the real-time voice model to CRM, calendar and mail, and order systems using the rep's own sign-in.</title>
+        <rect class="box" x="10" y="80" width="190" height="100" rx="14"/><text x="105" y="122" text-anchor="middle">Phone app</text><text class="sub" x="105" y="144" text-anchor="middle">iPhone · Android</text><text class="sub" x="105" y="162" text-anchor="middle">CarPlay · Android Auto</text>
+        <path class="line" d="M200 130h70"/>
+        <rect class="hub" x="270" y="70" width="210" height="120" rx="14"/><text x="375" y="112" text-anchor="middle">Session service</text><text class="sub" x="375" y="134" text-anchor="middle">Work sign-in, short-lived</text><text class="sub" x="375" y="152" text-anchor="middle">sessions, company policy</text><text class="sub" x="375" y="170" text-anchor="middle">and usage logging</text>
+        <path class="line" d="M480 130h70"/>
+        <rect class="hub" x="550" y="80" width="170" height="100" rx="14"/><text x="635" y="122" text-anchor="middle">Voice assistant</text><text class="sub" x="635" y="144" text-anchor="middle">Speech in, speech out,</text><text class="sub" x="635" y="162" text-anchor="middle">tool calls in between</text>
+        <path class="line" d="M720 130 C760 130 760 45 800 45M720 130h80M720 130 C760 130 760 215 800 215"/>
+        <rect class="box" x="800" y="15" width="170" height="60" rx="12"/><text x="885" y="40" text-anchor="middle">CRM</text><text class="sub" x="885" y="60" text-anchor="middle">Accounts, quotes, notes</text>
+        <rect class="box" x="800" y="100" width="170" height="60" rx="12"/><text x="885" y="125" text-anchor="middle">Calendar and mail</text><text class="sub" x="885" y="145" text-anchor="middle">The rep's own account</text>
+        <rect class="box" x="800" y="185" width="170" height="60" rx="12"/><text x="885" y="210" text-anchor="middle">Order system</text><text class="sub" x="885" y="230" text-anchor="middle">Order status, backorders</text>
+      </svg>
+    </div>
+    <p class="techline">Built with React Native and native Swift and Kotlin audio, Microsoft Entra ID sign-in, the Microsoft Foundry Voice Live speech-to-speech API, Dynamics 365 Sales and Microsoft Graph. A Salesforce connection is in testing.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="it-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For IT and sales leadership</p>
+      <h2 id="it-title">Designed to fit how a company already runs.</h2>
+    </div>
+    <div class="two">
+      <article class="card"><h3>Security and control</h3><ul class="checks">
+        <li>Microsoft work sign-in with the company's own sign-in rules; no shared accounts.</li>
+        <li>Each rep's own CRM and Microsoft 365 permissions; nothing broader.</li>
+        <li>No keys or secrets stored on the phone.</li>
+        <li>One central policy sets what reps may change, which tools voice may use, and which preview features are on.</li>
+        <li>Installed from the App Store and Google Play test programs.</li>
+      </ul></article>
+      <article class="card"><h3>Running it</h3><ul class="checks">
+        <li>Swappable CRM: Dynamics 365 Sales today, with a Salesforce connection in testing.</li>
+        <li>Talk time and model usage logged per session, so cost per rep can be estimated before scaling.</li>
+        <li>Spoken feedback ("send feedback") goes straight to the team building it.</li>
+        <li>New capabilities arrive as opt-in previews the company can keep switched off.</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+
+<section aria-labelledby="turn-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">One spoken turn, step by step</p>
+      <h2 id="turn-title">What happens between "what's going on with Smith Roofing?" and the answer.</h2>
+    </div>
+    <ol class="tl">
+      <li><b>Audio leaves the phone</b><span>The app streams 16 kHz audio over one secure connection. Native Swift and Kotlin code handles echo, Bluetooth car kits, CarPlay and Android Auto, and keeps running with the screen locked.</span></li>
+      <li><b>The session service checks you</b><span>Your Microsoft work sign-in token is checked on every connection. The service exchanges it for short-lived access to CRM and Microsoft 365 as you, so the assistant sees only what you could open yourself.</span></li>
+      <li><b>The voice model listens and decides</b><span>A speech-to-speech model hears you directly (no separate transcribe-then-think step), so it can be interrupted mid-sentence and answer as soon as it knows.</span></li>
+      <li><b>It calls tools, not databases</b><span>When it needs facts, it calls narrow, allow-listed tools: account brief, appointments, quotes and orders, price and stock. Tools are discovered at sign-in from the CRM and Microsoft 365 services the rep already has.</span></li>
+      <li><b>Changes wait for your yes</b><span>A write (note, task, contact, quote) is staged on the server, read back in plain words and committed only after a spoken or tapped yes. A hedged "yes, but…" is not a yes.</span></li>
+      <li><b>Two sentences back</b><span>The answer is spoken in two sentences or less. Detail lands on a glanceable card on the phone or car screen for when you're parked.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="deploy-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it's built and shipped</p>
+      <h2 id="deploy-title">Everything goes out through an automated pipeline.</h2>
+      <p>No one copies files by hand. A push to the repository builds, tests and ships each part, and status is written back where I can read it.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card"><h3>Infrastructure as code</h3><p>Azure resources (container app, registry, key vault, logging) are defined in Bicep and deployed by GitHub Actions with federated sign-in, so no deployment passwords are stored anywhere.</p></article>
+      <article class="card"><h3>iPhone builds</h3><p>Each build is signed and uploaded to TestFlight automatically, with separate lanes so a development build can never reach pilot testers by accident.</p></article>
+      <article class="card"><h3>Android builds</h3><p>Signed builds go to Google Play internal testing. Car-screen states, the widget and notifications are tested on every build; a failing test stops signing.</p></article>
+      <article class="card"><h3>Tests before anything ships</h3><p>The session service carries more than 140 automated tests (safety rules, write confirmation, consent, settings, alerts), plus an emulator first-run check for Android.</p></article>
+      <article class="card"><h3>Feedback straight to the backlog</h3><p>Saying "send feedback" files an issue with the last few turns attached. Signs that a rep is stuck or confused are detected and filed the same way, for triage.</p></article>
+      <article class="card"><h3>Two release lines</h3><p>Pilots run a stable release that only takes bug fixes. New features land on a separate line and reach pilots only after my own drive test.</p></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="own-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Running your own copy</p>
+      <h2 id="own-title">How an organization could deploy the proof of concept.</h2>
+      <p>As-is and unsupported: the pieces an organization would stand up in its own environment.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><h3>Its own Azure</h3><p>The session service, voice model and logging deploy into the organization's own Azure subscription from the same templates.</p></div>
+      <div class="step"><h3>Its own sign-in</h3><p>An app registration in the organization's own Microsoft Entra tenant, with its sign-in and device rules applied.</p></div>
+      <div class="step"><h3>Its own app build</h3><p>The same code built under the organization's name and developer accounts, distributed privately to its own phones.</p></div>
+      <div class="step"><h3>Its own policy</h3><p>One policy file sets which tools voice may use, what reps may change, consent and retention rules, and which previews are on.</p></div>
+    </div>
+  </div>
+</section>
+<section class="next-ch"><div class="wrap"><a class="next-card" href="/caldova-voice/build-journal.html"><span class="eyebrow">Next chapter</span><b>Build journal</b><span>Every build, what changed, and what each drive test taught me.</span></a></div></section><section aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where it stands</p>
+      <h2 id="status-title">A proof-of-concept demo, tested in real cars. Not a supported product.</h2>
+      <p>Pilot testers use it on their own iPhones and Android phones, with fictional data from "Caldova Building Supply", a made-up building-products distributor.</p>
+    </div>
+    <div class="notice" role="note">
+      <p><strong>Proof of concept, provided as-is and unsupported.</strong> Caldova Voice is an independent proof-of-concept demo by Bill Whalen. It is not a Microsoft product, and it is not a substitute for one.</p>
+      <ul>
+        <li><strong>No support.</strong> There is no support, service level or help desk, and no commitment to fix issues.</li>
+        <li><strong>No roadmap.</strong> The build journal records what has been built and what I'm experimenting with. It is not a roadmap or a commitment to add features or keep the demo working.</li>
+        <li><strong>Your responsibility.</strong> An organization that chooses to deploy it does so in its own environment, at its own risk, and owns its security, compliance and operation.</li>
+        <li><strong>Plan to move.</strong> Supported, integrated capabilities come from Microsoft's product teams. Anyone using this demo should plan to move to those as they become available, and confirm availability and licensing with their Microsoft account team.</li>
+      </ul>
+      <p>All customers, people, products and figures shown are fictional, and no adoption, savings or business results are claimed. Views are my own.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer data-site-footer></footer>
+<script src="/assets/site-chrome.js"></script>
+</body>
+</html>
