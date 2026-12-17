@@ -258,3 +258,95 @@ th { background: var(--cv-bg-soft); }
 .ax-table .ax-grp th { background: var(--cv-accent-soft); color: var(--cv-accent); }
 @media (max-width: 1100px) { .ax-wrap { grid-template-columns: 1fr; } .ax-panel { position: static; } }
 @media (max-width: 900px) { .ax-cols { grid-template-columns: 1fr; } .ax-wires { display: none; } }
+/* ---------- App screenshots ---------- */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: start; }
+.shot { margin: 0; background: var(--cv-surface); border: 1px solid var(--cv-border); border-radius: 22px; padding: 10px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.shot figcaption { padding: 10px 6px 4px; } .shot figcaption b { display: block; } .shot figcaption span { color: var(--cv-muted); font-size: 14px; }
+@media (max-width: 1000px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
+
+/* ================= SE OS x Caldova Voice app theme ================= */
+:root {
+  --cv-bg: #f5f7ff; --cv-bg-soft: #edf1ff; --cv-surface: rgba(255,255,255,0.86); --cv-border: #d7dff5; --cv-text: #0e1a3a;
+  --cv-muted: #4a5a82; --cv-accent: #1f5eff; --cv-accent-2: #7a5cff; --cv-accent-soft: #e7edff; --cv-accent-fg: #ffffff;
+  --cv-warm: #ff8a00; --cv-ok: #16a34a; --cv-shadow: 0 10px 30px rgba(31, 60, 140, 0.10), 0 1px 2px rgba(31,60,140,.06);
+  --cv-hero-a: #eef2ff; --cv-hero-b: #efe9ff; --cv-grad: linear-gradient(135deg, #1f5eff 0%, #4b6bff 45%, #7a5cff 100%);
+  --cv-dot: rgba(31, 94, 255, 0.10); --cv-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+html[data-theme="dark"] {
+  --cv-bg: #060b1c; --cv-bg-soft: #0b1430; --cv-surface: rgba(17, 27, 58, 0.82); --cv-border: #23325e; --cv-text: #eef2ff;
+  --cv-muted: #a9b5d9; --cv-accent: #6f95ff; --cv-accent-2: #a58bff; --cv-accent-soft: #15214a; --cv-accent-fg: #060b1c;
+  --cv-warm: #ffb340; --cv-ok: #4ade80; --cv-shadow: 0 12px 34px rgba(0,0,0,0.45);
+  --cv-hero-a: #0b1430; --cv-hero-b: #1a1145; --cv-grad: linear-gradient(135deg, #3f74ff 0%, #6a6bff 50%, #9a7bff 100%);
+  --cv-dot: rgba(111, 149, 255, 0.12);
+}
+body { background-color: var(--cv-bg); background-image: radial-gradient(var(--cv-dot) 1px, transparent 1.4px); background-size: 22px 22px; }
+.band { background: color-mix(in srgb, var(--cv-bg-soft) 88%, transparent); }
+
+/* mono eyebrows, SE OS style */
+.eyebrow { font-family: var(--cv-mono); font-weight: 600; letter-spacing: 0.14em; font-size: 12px; color: var(--cv-accent); }
+.eyebrow::before { content: "//"; opacity: .55; margin-right: 2px; }
+.eyebrow .dot { background: var(--cv-accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cv-accent-2) 22%, transparent); }
+
+/* headings pick up the app's orb gradient */
+h1 { background: linear-gradient(100deg, var(--cv-text) 0%, var(--cv-text) 55%, var(--cv-accent) 85%, var(--cv-accent-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* hero: the app's soft blue-violet glow, plus the orb */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(700px 380px at 88% 18%, color-mix(in srgb, var(--cv-accent-2) 26%, transparent), transparent 70%),
+  radial-gradient(800px 420px at 70% 0%, color-mix(in srgb, var(--cv-accent) 22%, transparent), transparent 70%),
+  linear-gradient(180deg, var(--cv-hero-a), transparent 90%); }
+.hero::after { content: ""; position: absolute; right: max(4vw, 24px); top: 56px; width: clamp(90px, 12vw, 170px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9fd0ff 0%, #3d8bff 32%, #1f4fe0 62%, #2a1f9e 100%);
+  box-shadow: 0 30px 60px rgba(31,94,255,.35), inset 0 -10px 30px rgba(0,0,0,.25), 0 0 0 14px color-mix(in srgb, var(--cv-accent) 10%, transparent), 0 0 0 30px color-mix(in srgb, var(--cv-accent-2) 6%, transparent);
+  pointer-events: none; opacity: .95; }
+.hero > .wrap { position: relative; z-index: 1; }
+@media (max-width: 900px) { .hero::after { display: none; } }
+
+/* glass cards like the app */
+.card, .turn, .step, .ax-stage, .ax-panel, .shot, .video, .layer, .notice { background: var(--cv-surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-color: var(--cv-border); box-shadow: var(--cv-shadow); border-radius: 20px; }
+.notice { border-left: 4px solid var(--cv-warm); }
+.card h3, .step h3 { letter-spacing: -0.01em; }
+.step::before { background: var(--cv-grad); color: #fff; font-family: var(--cv-mono); }
+
+/* buttons: the app's gradient pill */
+.btn { border-radius: 999px; font-weight: 650; }
+.btn.primary { background: var(--cv-grad); border-color: transparent; color: #fff; box-shadow: 0 10px 24px rgba(31,94,255,.28); }
+.btn.primary:hover { filter: brightness(1.05); }
+
+/* chips with a status dot, like "Dynamics 365" in the app */
+.tag { background: var(--cv-surface); border: 1px solid var(--cv-border); color: var(--cv-text); padding: 3px 10px 3px 8px; }
+.tag::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cv-ok); margin-right: 6px; vertical-align: middle; }
+
+/* chapter bar = SE OS topbar with the orbit mark and numbered nav */
+.chapters { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cv-bg) 80%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.chapters-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--cv-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.chapters-brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--cv-accent) 0 3px, transparent 3.5px), radial-gradient(circle at 35% 30%, #9fd0ff, #1f5eff 60%, #2a1f9e);
+  box-shadow: 0 0 0 2px var(--cv-bg), 0 0 0 3px color-mix(in srgb, var(--cv-accent) 55%, transparent), 0 0 0 7px color-mix(in srgb, var(--cv-accent-2) 18%, transparent); }
+.chapters-brand .seos { color: var(--cv-muted); }
+.chapters .ch { font-size: 14.5px; }
+.chn { font-family: var(--cv-mono); background: transparent; color: var(--cv-muted); width: auto; height: auto; font-size: 12px; font-weight: 600; }
+.chapters .ch.on { background: var(--cv-grad); border-color: transparent; color: #fff; }
+.chapters .ch.on .chn { color: rgba(255,255,255,.8); }
+
+/* SE OS KPI strip */
+.kpi-strip { border-bottom: 1px solid var(--cv-border); background: color-mix(in srgb, var(--cv-surface) 70%, transparent); }
+.kpi-strip .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 10px 0; font-family: var(--cv-mono); font-size: 12.5px; color: var(--cv-muted); }
+.kpi-strip b { color: var(--cv-text); font-weight: 700; }
+.kpi-strip span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: middle; background: var(--k, var(--cv-ok)); }
+.kpi-strip .k-warn { --k: var(--cv-warm); } .kpi-strip .k-info { --k: var(--cv-accent); }
+
+/* closing call to action: the app's "Ready when you are" card */
+.cta { background: var(--cv-grad); box-shadow: 0 24px 60px rgba(31,94,255,.30); }
+.cta .btn.primary { background: #fff; color: #1f3fd0; box-shadow: none; }
+.next-card { background: var(--cv-surface); border: 1px solid var(--cv-border); box-shadow: var(--cv-shadow); position: relative; overflow: hidden; }
+.next-card::after { content: "→"; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 28px; color: var(--cv-accent); }
+
+/* architecture explorer picks up the same language */
+.ax-azure { background: color-mix(in srgb, var(--cv-accent-soft) 70%, transparent); border: 1.5px dashed color-mix(in srgb, var(--cv-accent) 60%, transparent); border-radius: 18px; }
+.ax-node { background: var(--cv-surface); border-radius: 14px; }
+.ax-trace { background: var(--cv-grad); }
+.ax-table thead th { background: var(--cv-text); font-family: var(--cv-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.ax-col h3, .ax-band h3, .ax-panel h4 { font-family: var(--cv-mono); }
