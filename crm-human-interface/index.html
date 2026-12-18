@@ -6,27 +6,28 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="/assets/site-theme.js"></script>
-<title>CRM to Human Interface: voice-first prototypes for sales, field service and emergency response</title>
-<meta name="description" content="A family of voice-first proof-of-concept prototypes that turn the CRM into a conversation for people whose hands and eyes are busy: Caldova Voice for sales, Frontline Voice for field technicians, and Emergency Voice for responders and nonprofits.">
-<meta property="og:title" content="CRM to Human Interface">
+<title>Frontier Voice to CRM: voice-first prototypes for sales, field service and emergency response</title>
+<meta name="description" content="Frontier Voice to CRM, the CRM to Human Interface program: a family of voice-first proof-of-concept prototypes that turn the CRM into a conversation for people whose hands and eyes are busy: Caldova Voice for sales, Frontline Voice for field technicians, and Emergency Voice for responders and nonprofits.">
+<meta property="og:title" content="Frontier Voice to CRM">
 <meta property="og:description" content="Voice-first prototypes for people whose hands and eyes are busy: sales reps, field technicians and emergency responders.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/caldova-voice/styles.css">
 <link rel="stylesheet" href="/assets/site-chrome.css">
+<link rel="stylesheet" href="/crm-human-interface/crm.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header data-site-header></header>
-<div class="chapters" role="navigation" aria-label="CRM to Human Interface"><div class="wrap chapters-in"><span class="chapters-brand"><span class="seos">SE OS /</span> CRM to Human Interface</span><a class="ch" href="/caldova-voice/index.html"><span class="chn">01</span>Caldova Voice</a><a class="ch" href="#frontline"><span class="chn">02</span>Frontline Voice</a><a class="ch" href="#emergency"><span class="chn">03</span>Emergency Voice</a><a class="ch" href="#core"><span class="chn">04</span>Shared core</a></div></div>
+<div class="chapters" role="navigation" aria-label="Frontier Voice to CRM"><div class="wrap chapters-in"><span class="chapters-brand"><span class="seos">SE OS /</span> Frontier Voice to CRM</span><a class="ch" href="/caldova-voice/index.html"><span class="chn">01</span>Caldova Voice</a><a class="ch" href="#frontline"><span class="chn">02</span>Frontline Voice</a><a class="ch" href="#emergency"><span class="chn">03</span>Emergency Voice</a><a class="ch" href="#core"><span class="chn">04</span>Shared core</a></div></div>
 <div class="kpi-strip" role="note" aria-label="Status"><div class="wrap"><span><b>3</b> interfaces, <b>1</b> shared core</span><span><b>Caldova Voice</b> piloting</span><span class="k-info"><b>Frontline Voice</b> in build</span><span class="k-info"><b>Emergency Voice</b> concept</span><span class="k-warn">Security hardening in progress</span><span class="k-info">Fictional data only</span></div></div>
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Proof-of-concept program · Voice-first · Unsupported</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Frontier Voice to CRM · The CRM to Human Interface program · Unsupported</p>
       <h1 id="hero-title">Your CRM, as a conversation.</h1>
-      <p class="lede">CRM systems were built for people at desks. A lot of the work happens somewhere else: in a truck between stops, on a ladder with both hands busy, or at a scene where looking at a screen is the wrong thing to do. CRM to Human Interface is a family of voice-first prototypes that turn the system of record into a natural back-and-forth, and never save anything without a spoken yes.</p>
+      <p class="lede">CRM systems were built for people at desks. A lot of the work happens somewhere else: in a truck between stops, on a ladder with both hands busy, or at a scene where looking at a screen is the wrong thing to do. Frontier Voice to CRM is a family of voice-first prototypes that turn the system of record into a natural back-and-forth, and never save anything without a spoken yes.</p>
       <div class="btns">
         <a class="btn primary" href="/caldova-voice/index.html">Caldova Voice: sales</a>
         <a class="btn" href="#frontline">Frontline Voice: field service</a>
@@ -83,7 +84,7 @@
       <div class="card"><h3>Plan</h3><p>"What's my next stop?" The day's visits in order, directions, and job-site weather.</p></div>
       <div class="card"><h3>Capture</h3><p>"Log that they want delivery Thursday." The assistant reads it back, and it's saved only after a yes.</p></div>
     </div>
-    <div class="btns"><a class="btn primary" href="/caldova-voice/index.html">Visit Caldova Voice</a><a class="btn" href="/caldova-voice/demos.html">Watch the demos</a><a class="btn" href="/caldova-voice/build-journal.html">Read the build journal</a></div>
+    <div class="btns after-cards"><a class="btn primary" href="/caldova-voice/index.html">Visit Caldova Voice</a><a class="btn" href="/caldova-voice/demos.html">Watch the demos</a><a class="btn" href="/caldova-voice/build-journal.html">Read the build journal</a></div>
   </div>
 </section>
 
@@ -99,7 +100,7 @@
       <div class="card"><h3>At the equipment</h3><p>Safety notes read out before work starts, with no way to skip them. Ask follow-up questions without putting the tools down.</p></div>
       <div class="card"><h3>Close-out</h3><p>Log the work, the parts used and the follow-up by voice, each read back and saved only after a yes. Built to hold actions when the signal drops and send them once it's back.</p></div>
     </div>
-    <p><b>Where it stands:</b> the technician read tools (jobs today, next job, job brief, asset history, safety notes) are built. Next is setting up Field Service in the Caldova demo environment, then voice close-out and an emergency persona that shares the same safety rules.</p>
+    <p class="after-cards"><b>Where it stands:</b> the technician read tools (jobs today, next job, job brief, asset history, safety notes) are built. Next is setting up Field Service in the Caldova demo environment, then voice close-out and an emergency persona that shares the same safety rules.</p>
   </div>
 </section>
 
@@ -133,7 +134,7 @@
       <div class="card"><h3>Safety rules</h3><p>Eyes-free by design. Every change is read back from the real data and saved only after a clear spoken yes, one yes per change. Sending, deleting and other risky actions are blocked by voice.</p></div>
       <div class="card"><h3>Runs as the person</h3><p>Each request runs with the signed-in person's own permissions, so nobody can see or change more by voice than they can in the app. An admin policy can make systems or record types read-only or off.</p></div>
     </div>
-    <p>Privacy and security are being hardened in stages: a customer deployment keeps conversation text inside the organization's own tenant, and personal data is kept out of logs. The prototypes use fictional data only until that work is complete and re-checked.</p>
+    <p class="after-cards">Privacy and security are being hardened in stages: a customer deployment keeps conversation text inside the organization's own tenant, and personal data is kept out of logs. The prototypes use fictional data only until that work is complete and re-checked.</p>
   </div>
 </section>
 
@@ -144,7 +145,7 @@
       <h2 id="status-title">Proof-of-concept prototypes. Not supported products.</h2>
     </div>
     <div class="notice" role="note">
-      <p><strong>Provided as-is and unsupported.</strong> The CRM to Human Interface prototypes are independent proof-of-concept demos by Bill Whalen. They are not Microsoft products and are not a substitute for one.</p>
+      <p><strong>Provided as-is and unsupported.</strong> The Frontier Voice to CRM prototypes are independent proof-of-concept demos by Bill Whalen. They are not Microsoft products and are not a substitute for one.</p>
       <ul>
         <li><strong>No support and no roadmap.</strong> There is no support, service level or commitment to add features or keep the demos working. "Where it stands" notes describe experiments, not plans.</li>
         <li><strong>Your responsibility.</strong> An organization that chooses to deploy one does so in its own environment, at its own risk, and owns its security, compliance and operation.</li>
