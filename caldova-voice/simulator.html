@@ -55,8 +55,11 @@ main { max-width: 1320px; margin-inline: auto; padding: 18px 20px 40px; display:
 .note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
 .stage-wrap { display: grid; gap: 14px; align-content: start; }
 .stage { min-height: 560px; display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: center; padding: 18px; border-radius: 22px; background: radial-gradient(120% 90% at 50% 0%, var(--accent-soft), transparent 70%); }
-.stage.all { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; }
-@media (max-width: 1180px) { .stage.all { grid-template-columns: 1fr; } }
+.stage.all { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); justify-items: center; }
+.stage.all .widedev { grid-column: 1 / -1; }
+.stage.all .phone { width: 250px; height: 520px; border-radius: 40px; padding: 10px; }
+.stage.all .phone .bub { font-size: 12px; }
+.stage.all .orbzone .orb { width: 70px; height: 70px; }
 .devlabel { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; margin-block-start: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
 .caption { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; min-height: 76px; }
 .caption .who { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
@@ -342,7 +345,7 @@ footer { max-width: 1320px; margin-inline: auto; padding: 0 20px 30px; font-size
       rows += '<div class="cp-sec">Recent conversations</div>' + RECENT.slice(0, 2).map(function (a) { return '<div class="cp-row"><div><div class="t">' + esc(a.t) + '</div><div class="d">' + esc(a.d) + "</div></div></div>"; }).join("");
       main = '<div class="cp-title">' + esc(s.app) + '</div><div class="cp-list">' + rows + "</div>";
     }
-    return '<div style="width:100%;max-width:640px"><div class="dash" role="img" aria-label="CarPlay screen showing ' + esc(s.app) + '"><div class="cp"><div class="cp-side"><span>9:41</span><i class="a1"></i><i class="a2"></i><i class="a3"></i><span>5G</span></div><div class="cp-main">' + main + "</div></div></div><div class=\"devlabel\">CarPlay</div></div>";
+    return '<div class="widedev" style="width:100%;max-width:640px"><div class="dash" role="img" aria-label="CarPlay screen showing ' + esc(s.app) + '"><div class="cp"><div class="cp-side"><span>9:41</span><i class="a1"></i><i class="a2"></i><i class="a3"></i><span>5G</span></div><div class="cp-main">' + main + "</div></div></div><div class=\"devlabel\">CarPlay</div></div>";
   }
 
   function aaHtml(s) {
@@ -354,7 +357,7 @@ footer { max-width: 1320px; margin-inline: auto; padding: 0 20px 30px; font-size
     if (!s.live && s.activity.length) rows += '<div class="aa-sec">Last conversation</div>' + s.activity.slice(0, 3).map(function (a) { return '<div class="aa-row"><div class="t">' + esc(a.t) + '</div><div class="d">' + esc(a.d) + "</div></div>"; }).join("");
     if (s.latest && !s.pending) rows += '<div class="aa-sec">Latest</div><div class="aa-row"><div class="t">' + esc(s.latest.title) + '</div><div class="d">' + esc(s.latest.facts[0][0] + ": " + s.latest.facts[0][1]) + "</div></div>";
     rows += '<div class="aa-sec">Do next</div>' + DONEXT.slice(0, 1).map(function (a) { return '<div class="aa-row"><div class="t">' + esc(a.t) + '</div><div class="d">' + esc(a.d) + "</div></div>"; }).join("");
-    return '<div style="width:100%;max-width:640px"><div class="dash" role="img" aria-label="Android Auto screen showing ' + esc(s.app) + '"><div class="aa"><div class="aa-rail"><div class="icons"><i class="m"></i><i class="p"></i><i class="c"></i></div><span>9:41</span></div><div class="aa-main"><div class="aa-head"><b>' + esc(phaseText) + '</b><span class="aa-act">' + (s.live ? "End" : "Talk") + '</span></div><div class="aa-list">' + rows + "</div></div></div></div><div class=\"devlabel\">Android Auto</div></div>";
+    return '<div class="widedev" style="width:100%;max-width:640px"><div class="dash" role="img" aria-label="Android Auto screen showing ' + esc(s.app) + '"><div class="aa"><div class="aa-rail"><div class="icons"><i class="m"></i><i class="p"></i><i class="c"></i></div><span>9:41</span></div><div class="aa-main"><div class="aa-head"><b>' + esc(phaseText) + '</b><span class="aa-act">' + (s.live ? "End" : "Talk") + '</span></div><div class="aa-list">' + rows + "</div></div></div></div><div class=\"devlabel\">Android Auto</div></div>";
   }
 
   function render() {
