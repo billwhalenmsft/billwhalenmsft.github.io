@@ -1344,6 +1344,135 @@
       }
     }
 
+    .spotlight {
+      padding-block: clamp(3rem, 7vw, 5rem);
+    }
+
+    .spotlight-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 3.5rem);
+      padding: clamp(1.4rem, 4vw, 2.75rem);
+      border: 1px solid var(--cp-border-strong);
+      border-left: 4px solid var(--cp-accent);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: var(--cp-shadow);
+    }
+
+    .spotlight-card h2 {
+      max-width: 22ch;
+      margin: 0.65rem 0 1rem;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 680;
+    }
+
+    .spotlight-card h2 span {
+      color: var(--cp-accent);
+    }
+
+    .spotlight-copy {
+      max-width: 40rem;
+      margin-bottom: 1.25rem;
+      color: var(--cp-text-soft);
+      font-size: 1.02rem;
+    }
+
+    .spotlight-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .spotlight-facts li {
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-surface-soft);
+      color: var(--cp-text-muted);
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .spotlight-boundary {
+      margin: 1.25rem 0 0;
+      color: var(--cp-text-muted);
+      font-size: 0.78rem;
+    }
+
+    .voice-window {
+      overflow: hidden;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface-soft);
+    }
+
+    .voice-chat {
+      display: grid;
+      gap: 0.65rem;
+      padding: 1.1rem;
+    }
+
+    .voice-orb {
+      width: 3.25rem;
+      height: 3.25rem;
+      margin: 0.25rem auto 0.4rem;
+      border: 0.5rem solid var(--cp-accent-soft);
+      border-radius: 50%;
+      background: var(--cp-accent);
+      box-shadow: 0 0 0 1px var(--cp-border-strong);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .voice-bubble {
+      max-width: 88%;
+      margin: 0;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--cp-border);
+      border-radius: 0.85rem;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .voice-bubble small {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--cp-text-muted);
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .voice-bubble-rep {
+      justify-self: end;
+      border-color: var(--cp-accent);
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .voice-bubble-rep small {
+      color: var(--cp-accent-fg);
+    }
+
+    @media (max-width: 62rem) {
+      .spotlight-card {
+        grid-template-columns: 1fr;
+      }
+
+      .voice-window {
+        max-width: 34rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1803,6 +1932,52 @@
       <li>DEVELOPER EXPERIENCE</li>
     </ul>
 
+    <section class="spotlight shell" id="voice" aria-labelledby="voice-title">
+      <article class="spotlight-card">
+        <div>
+          <span class="section-kicker">Now building &middot; Frontier Voice to CRM</span>
+          <h2 id="voice-title">Caldova Voice: <span>your customer briefing, before you&rsquo;re out of the car.</span></h2>
+          <p class="spotlight-copy">
+            A voice-first sales assistant for outside reps who live in their trucks. Ask about a customer, hear your next stops and log the visit in a natural back-and-forth conversation, hands-free on CarPlay and Android Auto. Nothing is saved to the CRM without a read-back and your spoken yes.
+          </p>
+          <ul class="spotlight-facts" aria-label="Caldova Voice at a glance">
+            <li>iPhone + Android</li>
+            <li>CarPlay + Android Auto</li>
+            <li>Tested in real cars</li>
+            <li>Fictional data only</li>
+          </ul>
+          <div class="section-actions">
+            <a class="button button-primary" href="/caldova-voice/">
+              Explore Caldova Voice
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="button" href="/caldova-voice/#see-it">Watch it in the car</a>
+            <a class="button" href="/caldova-voice/simulator.html">Try the simulator</a>
+            <a class="button button-quiet" href="/crm-human-interface/">The Voice to CRM family</a>
+          </div>
+          <p class="spotlight-boundary">Independent proof of concept, provided as-is and unsupported. Not a Microsoft product. All customers, people and figures are fictional.</p>
+        </div>
+
+        <aside class="voice-window" aria-label="Illustration of a short Caldova Voice conversation with fictional data">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="window-title">CALDOVA VOICE</span>
+            <span class="online">listening</span>
+          </div>
+          <div class="voice-chat">
+            <div class="voice-orb" aria-hidden="true"></div>
+            <p class="voice-bubble voice-bubble-rep"><small>You</small>What&rsquo;s going on with Smith Roofing before I walk in?</p>
+            <p class="voice-bubble"><small>Caldova</small>Two open quotes. The biggest is 40 squares of architectural shingles, and their buyer asked about delivery dates last week.</p>
+            <p class="voice-bubble voice-bubble-rep"><small>You</small>Log that they want a quote. Follow up Friday.</p>
+            <p class="voice-bubble"><small>Caldova</small>A note on Smith Roofing and a task for Friday. Save it?</p>
+          </div>
+          <p class="workbench-caption">ILLUSTRATION &middot; FICTIONAL DATA &middot; SAVES ONLY AFTER YOUR YES</p>
+        </aside>
+      </article>
+    </section>
+
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="shell">
         <div class="section-heading">
@@ -2244,6 +2419,7 @@
           icon: ">"
         };
       }),
+      { title: "Caldova Voice", subtitle: "Spotlight", href: "#voice", external: false, icon: "#" },
       { title: "Selected work", subtitle: "Section", href: "#work", external: false, icon: "#" },
       { title: "Capabilities", subtitle: "Section", href: "#capabilities", external: false, icon: "#" },
       { title: "Digital resume", subtitle: "Section", href: "#about", external: false, icon: "#" },
