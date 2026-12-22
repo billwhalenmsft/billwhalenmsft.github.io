@@ -1826,6 +1826,11 @@ export function sitemapEntries(catalog) {
       url: `${SITE_URL}/blog/${salesSuitePost.slug}/`,
       updated: salesSuitePost.date,
       priority: "0.7"
+    },
+    {
+      url: `${SITE_URL}/crm-human-interface/`,
+      updated: "2026-12-18",
+      priority: "0.8"
     }
   ];
 }
